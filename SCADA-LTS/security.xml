@@ -250,9 +250,9 @@
         <!-- Users -->
         <intercept-url pattern="/dwr/call/plaincall/UsersDwr.getInitData.dwr" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
         <intercept-url pattern="/dwr/call/plaincall/UsersDwr.saveUser.dwr" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
-        <intercept-url pattern="/dwr/call/plaincall/UsersDwr.saveUserAdmin.dwr" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/dwr/call/plaincall/UsersDwr.deleteUser.dwr" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/dwr/call/plaincall/UsersDwr.*.dwr" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/dwr/call/plaincall/UsersDwr.saveUserAdmin.dwr" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
+        <intercept-url pattern="/dwr/call/plaincall/UsersDwr.deleteUser.dwr" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
+        <intercept-url pattern="/dwr/call/plaincall/UsersDwr.*.dwr" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
         <intercept-url pattern="/users.shtm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- Data Point Details -->
@@ -308,20 +308,20 @@
 
         <!-- Export/Import -->
         <intercept-url pattern="/dwr/call/plaincall/EmportDwr*" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/emport.shtm" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/export_project.htm" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/import_project.htm" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/emport.shtm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
+        <intercept-url pattern="/export_project.htm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
+        <intercept-url pattern="/import_project.htm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- MailingLists -->
         <intercept-url pattern="/dwr/call/plaincall/MailingListsDwr*" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/mailing_lists.shtm" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/mailing_lists.shtm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- MaintenanceEvents -->
         <intercept-url pattern="/dwr/call/plaincall/MaintenanceEventsDwr*" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/maintenance_events.shtm" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/maintenance_events.shtm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- PointHierarchy -->
-        <intercept-url pattern="/dwr/call/plaincall/PointHierarchyDwr*" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/dwr/call/plaincall/PointHierarchyDwr*" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- PublisherEdit -->
         <intercept-url pattern="/dwr/call/plaincall/PublisherEditDwr*" access="hasRole('ROLE_ADMIN')" />
@@ -329,11 +329,11 @@
 
         <!-- PublisherList -->
         <intercept-url pattern="/dwr/call/plaincall/PublisherListDwr*" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/publishers.shtm" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/publishers.shtm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- SystemSettings -->
-        <intercept-url pattern="/dwr/call/plaincall/SystemSettingsDwr*" access="hasRole('ROLE_ADMIN')" />
-        <intercept-url pattern="/system_settings.shtm" access="hasRole('ROLE_ADMIN')" />
+        <intercept-url pattern="/dwr/call/plaincall/SystemSettingsDwr*" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
+        <intercept-url pattern="/system_settings.shtm" access="hasAnyRole('ROLE_ADMIN', 'ROLE_USER')" />
 
         <!-- Webcam Live -->
         <intercept-url pattern="/webcam_live_feed.htm" access="hasRole('ROLE_ADMIN')" />

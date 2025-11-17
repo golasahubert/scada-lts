@@ -32,6 +32,7 @@ services:
             condition: service_healthy #wait for database to be 'ready to use' (not just started)
       expose: ["8080", "8000"]
       volumes:
+          - ./SCADA-LTS/security.xml:/usr/local/tomcat/webapps/Scada-LTS/WEB-INF/spring-security.xml:ro
           - ./SCADA-LTS/1.svg:/usr/local/tomcat/webapps/Scada-LTS/uploads/1.svg
           - ./SCADA-LTS/jsp:/usr/local/tomcat/webapps/Scada-LTS/WEB-INF/jsp
           - ./SCADA-LTS/assets:/usr/local/tomcat/webapps/Scada-LTS/assets
