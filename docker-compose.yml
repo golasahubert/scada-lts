@@ -1,0 +1,63 @@
+services:
+       
+  database:
+      container_name: mysql
+      image: mysql/mysql-server:5.7
+      ports:
+          - "3306:3306"
+      environment: 
+          - MYSQL_ROOT_PASSWORD=root
+          - MYSQL_USER=root
+          - MYSQL_PASSWORD=root
+          - MYSQL_DATABASE=scadalts
+      expose: ["3306"]
+      volumes:
+          -   ./SCADA-LTS/docker/volumes/databases:/docker-entrypoint-initdb.d  #special folder in MySQL containers for initializing database from a dump
+          -   db_persistence:/var/lib/mysql
+      networks:
+          - scada-lts_default
+      # healthcheck: #direttiva per monitorare stato del container
+      #     test: ["CMD", "/healthcheck.sh"] #esegue script di controllo stato (già incluso nei container MySQL) 
+      #     interval: 5s #ogni 5 secondi
+      #     retries: 5 #max 5 tentativi
+  
+            
+  scadalts:
+      container_name: scadalts-1
+      image: scadalts/scadalts:latest
+      ports: 
+          - "8181:8080"
+      depends_on: 
+          database:
+            condition: service_healthy #wait for database to be 'ready to use' (not just started)
+      expose: ["8080", "8000"]
+      volumes:
+          - ./SCADA-LTS/1.svg:/usr/local/tomcat/webapps/Scada-LTS/uploads/1.svg
+          - ./SCADA-LTS/jsp:/usr/local/tomcat/webapps/Scada-LTS/WEB-INF/jsp
+          - ./SCADA-LTS/assets:/usr/local/tomcat/webapps/Scada-LTS/assets
+          - ./SCADA-LTS/tags2:/usr/local/tomcat/webapps/Scada-LTS/WEB-INF/tags
+      networks:
+        scada-lts_default:
+        supervisory_network:
+          ipv4_address: 172.25.0.2 #ip statico
+      links:
+          - database:database
+
+volumes:
+  db_persistence:
+  scadalts_uploads:
+
+
+networks:
+  scada-lts_default:
+    name: scada-lts_default #rete tra scadalts e mysql
+  control_net:
+    name: control_net #rete tra plc e processi fisici
+  supervisory_network: #rete condivisa con tra scadalts (hmi) e i plc
+    name: supervisory_network
+    driver: bridge
+    ipam:    #per assegnare ip statici a plc1 e plc2
+      config:
+        - subnet: 172.25.0.0/16
+          gateway: 172.25.0.1
+
